@@ -59,8 +59,9 @@ body.locked{overflow:hidden}
 .wall figure img{display:block;width:100%;height:auto}
 @media (max-width:760px){
   :root{--pad:26px;--g:12px;--u:2.4vw}
-  .hero{height:auto}
-  .hero img{height:auto;object-fit:none}
+  .hero{height:auto !important}
+  .hero picture{height:auto !important;display:block}
+  .hero img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:50% 50% !important}
   .wall{columns:1}
   .wall figure{width:calc(76% + var(--w,100) * 0.22%);margin:calc(var(--u)*var(--mt,0)) 0 calc(var(--u)*var(--mb,1)) 0;transform:none;z-index:auto}
   .wall figure:nth-child(odd){margin-left:auto}
