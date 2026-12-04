@@ -62,8 +62,13 @@ body.locked{overflow:hidden}
   .hero{height:auto !important}
   .hero picture{height:auto !important;display:block}
   .hero img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:50% 50% !important}
-  .wall{columns:1}
-  .wall figure{width:calc(76% + var(--w,100) * 0.22%);margin:calc(var(--u)*var(--mt,0)) 0 calc(var(--u)*var(--mb,1)) 0;transform:none;z-index:auto}
-  .wall figure:nth-child(odd){margin-left:auto}
-  .wall figure:nth-child(even){margin-left:0}
+  .wall{columns:auto;position:relative;aspect-ratio:var(--arw,100) / var(--arh,3000);margin-top:10px}
+  .wall figure{position:absolute;left:calc(var(--mx,0) * 1%);top:calc(var(--my,0) * 1%);width:calc(var(--mw,50) * 1%);margin:0;transform:rotate(calc(var(--r,0) * 1deg));z-index:var(--z,1)}
+  .wall figure img{width:100%;height:auto;display:block;background:#f1ece7}
+  .wall .bleed{display:none}
+  .rail{width:22px}
+  .rail span{font-size:7.5px;letter-spacing:.3em;color:rgba(23,19,16,.62)}
+  .rail.right span{color:rgba(23,19,16,.52)}
+  .rail::before{background:linear-gradient(to bottom,rgba(23,19,16,0) 0%,rgba(23,19,16,.34) 8%,rgba(23,19,16,.34) 92%,rgba(23,19,16,0) 100%)}
+  .rail::after{background:rgba(23,19,16,.55)}
       }
