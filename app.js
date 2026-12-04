@@ -1,59 +1,60 @@
 (function () {
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-  var viewer = document.getElementById('viewer');
-  var img = document.getElementById('viewer-img');
-  var count = document.getElementById('viewer-count');
-  var index = 0;
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.sec img, .hero img'));
+  if (!imgs.length) return;
+  var v = document.createElement('div');
+  v.id = 'viewer';
+  v.innerHTML = '<button class="vbtn vclose" aria-label="Close">&times;</button>' +
+    '<button class="vbtn vprev" aria-label="Previous">&#8249;</button>' +
+    '<img alt="">' +
+    '<button class="vbtn vnext" aria-label="Next">&#8250;</button>';
+  document.body.appendChild(v);
+  var big = v.querySelector('img');
+  var i = 0;
 
-  function preload(i) {
-    if (i < 0 || i >= shots.length) return;
-    var p = new Image();
-    p.src = shots[i].getAttribute('data-full');
+  function preload(n) {
+    if (n < 0 || n >= imgs.length) return;
+    var im = new Image();
+    im.src = imgs[n].getAttribute('data-full') || imgs[n].src;
   }
-  function show(i) {
-    index = (i + shots.length) % shots.length;
-    var el = shots[index];
-    img.src = el.getAttribute('data-full');
-    img.alt = el.querySelector('img').alt;
-    count.textContent = (index + 1) + ' of ' + shots.length;
-    preload(index + 1); preload(index - 1);
+  function show(n) {
+    i = (n + imgs.length) % imgs.length;
+    var src = imgs[i].getAttribute('data-full') || imgs[i].src;
+    big.src = src;
+    big.alt = imgs[i].alt || '';
+    preload(i + 1); preload(i - 1);
   }
-  function open(i) {
-    show(i);
-    viewer.hidden = false;
+  function open(n) {
+    show(n);
+    v.classList.add('on');
     document.body.classList.add('locked');
-    requestAnimationFrame(function () { viewer.classList.add('open'); });
-    viewer.querySelector('.close').focus();
   }
   function close() {
-    viewer.classList.remove('open');
+    v.classList.remove('on');
     document.body.classList.remove('locked');
-    setTimeout(function () { viewer.hidden = true; img.removeAttribute('src'); }, 160);
-    shots[index].focus();
+    big.removeAttribute('src');
   }
-
-  shots.forEach(function (el, i) {
-    el.addEventListener('click', function () { open(i); });
+  imgs.forEach(function (im, n) {
+    im.style.cursor = 'zoom-in';
+    im.addEventListener('click', function () { open(n); });
   });
-  viewer.querySelector('.close').addEventListener('click', close);
-  viewer.querySelector('.prev').addEventListener('click', function (e) { e.stopPropagation(); show(index - 1); });
-  viewer.querySelector('.next').addEventListener('click', function (e) { e.stopPropagation(); show(index + 1); });
-  viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target === img) close(); });
+  v.querySelector('.vclose').addEventListener('click', close);
+  v.querySelector('.vprev').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+  v.querySelector('.vnext').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+  v.addEventListener('click', function (e) { if (e.target === v) close(); });
   document.addEventListener('keydown', function (e) {
-    if (viewer.hidden) return;
+    if (!v.classList.contains('on')) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight') show(index + 1);
-    else if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
   });
-  var x0 = null, y0 = null;
-  viewer.addEventListener('touchstart', function (e) {
-    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  var sx = 0, sy = 0;
+  v.addEventListener('touchstart', function (e) {
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
   }, { passive: true });
-  viewer.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0;
-    var dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { show(index + (dx < 0 ? 1 : -1)); }
-    x0 = null; y0 = null;
+  v.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? i + 1 : i - 1);
+    else if (dy > 90) close();
   }, { passive: true });
 })();
