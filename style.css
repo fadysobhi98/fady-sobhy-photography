@@ -55,7 +55,7 @@ body.locked{overflow:hidden}
 .rail.right::after{bottom:calc(6vh - 2px);left:3.5px}
 
 .wall{columns:3;column-gap:0;position:relative}
-.wall figure{break-inside:avoid;page-break-inside:avoid;display:block;width:calc(var(--w,100) * 1%);margin:calc(var(--u)*var(--mt,0)) 0 calc(var(--u)*var(--mb,1)) calc(var(--ml,0) * 1%);position:relative;z-index:var(--z,1);transform:rotate(calc(var(--r,0) * 1deg))}
+.wall figure{break-inside:avoid;page-break-inside:avoid;display:block;background-image:var(--ph,none);background-size:cover;background-position:center;width:calc(var(--w,100) * 1%);margin:calc(var(--u)*var(--mt,0)) 0 calc(var(--u)*var(--mb,1)) calc(var(--ml,0) * 1%);position:relative;z-index:var(--z,1);transform:rotate(calc(var(--r,0) * 1deg))}
 .wall figure img{display:block;width:100%;height:auto}
 @media (max-width:760px){
   :root{--pad:26px;--g:12px;--u:2.4vw}
