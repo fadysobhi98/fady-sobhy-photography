@@ -56,7 +56,7 @@ body.locked{overflow:hidden}
 
 .wall{columns:3;column-gap:0;position:relative}
 .wall figure{break-inside:avoid;page-break-inside:avoid;display:block;background-image:var(--ph,none);background-size:cover;background-position:center;width:calc(var(--w,100) * 1%);margin:calc(var(--u)*var(--mt,0)) 0 calc(var(--u)*var(--mb,1)) calc(var(--ml,0) * 1%);position:relative;z-index:var(--z,1);transform:rotate(calc(var(--r,0) * 1deg))}
-.wall figure img{display:block;width:100%;height:auto}
+.wall figure img{display:block;width:100%;height:auto;background:transparent}
 @media (max-width:760px){
   :root{--pad:26px;--g:12px;--u:2.4vw}
   .hero{height:auto !important}
@@ -64,7 +64,7 @@ body.locked{overflow:hidden}
   .hero img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:50% 50% !important}
   .wall{columns:auto;position:relative;aspect-ratio:var(--arw,100) / var(--arh,3000);margin-top:10px}
   .wall figure{position:absolute;left:calc(var(--mx,0) * 1%);top:calc(var(--my,0) * 1%);width:calc(var(--mw,50) * 1%);margin:0;transform:rotate(calc(var(--r,0) * 1deg));z-index:var(--z,1)}
-  .wall figure img{width:100%;height:auto;display:block;background:#f1ece7}
+  .wall figure img{width:100%;height:auto;display:block;background:transparent}
   .wall .bleed{display:none}
   .rail{width:22px}
   .rail span{font-size:7.5px;letter-spacing:.3em;color:rgba(23,19,16,.62)}
